@@ -259,6 +259,14 @@ kbd {
 .section-head h2 { margin: 0; font-size: 1.5rem; letter-spacing: -.01em; }
 .section-head p { margin: 0; color: var(--muted); font-size: .92rem; font-family: var(--mono); }
 
+/* which half of the account this grid carries, and where the other half lives */
+.scope {
+    margin: -8px 0 16px;
+    color: var(--muted);
+    font-size: .88rem;
+    font-family: var(--mono);
+}
+
 .toolbar {
     display: flex;
     gap: 12px;
@@ -407,6 +415,10 @@ kbd {
 .tile[data-lang="Shell"]    { --card-c: #ffc857; }
 .tile[data-lang="PowerShell"] { --card-c: #6fa8ff; }
 .tile[data-lang="XML"]      { --card-c: #4fe3c1; }
+.tile[data-lang="Assembly"] { --card-c: #9fd6c4; }
+.tile[data-lang="Other"]    { --card-c: var(--c5); }
+html[data-theme="paper"] .tile[data-lang="Assembly"] { --card-c: #2f6f63; }
+html[data-theme="paper"] .tile[data-lang="Other"] { --card-c: #6b7280; }
 html[data-theme="paper"] .tile[data-lang="C++"] { --card-c: #0a7bbf; }
 html[data-theme="paper"] .tile[data-lang="C"] { --card-c: #2f8f4e; }
 html[data-theme="paper"] .tile[data-lang="Shell"] { --card-c: #a8700c; }

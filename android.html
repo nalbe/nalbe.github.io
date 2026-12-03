@@ -99,11 +99,24 @@
                     <h2>GSI modules &amp; patches</h2>
                     <p class="count">press / to filter</p>
                 </div>
+                <p class="scope reveal">the phone side of the account - desktop and embedded work lives on <a href="/">the main page</a> (<span data-count="*,-shark8-,-android-">&#8230;</span> repositories)</p>
                 <div class="toolbar reveal">
                     <input class="search" type="search" placeholder="filter modules... ( / )" aria-label="Filter modules">
                     <div class="chips" role="group" aria-label="Filter by language"></div>
                 </div>
-                <div class="grid">
+                <div class="grid" data-fill="shark8-,android-">
+                    <template>
+                        <a class="tile" target="_blank" rel="noopener">
+                            <span class="arrow" aria-hidden="true">&#8599;</span>
+                            <div class="tile-top">
+                                <span class="tile-name"></span>
+                                <span class="tile-lang"></span>
+                            </div>
+                            <p class="tile-desc"></p>
+                            <div class="tile-meta"><span class="stars" hidden>&#9733; <b>0</b></span><span class="push" hidden></span></div>
+                        </a>
+                    </template>
+
                     <a class="tile" data-repo="shark8-volte-vowifi-gsi-patch" data-lang="Smali" href="https://github.com/nalbe/shark8-volte-vowifi-gsi-patch" target="_blank" rel="noopener">
                         <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">

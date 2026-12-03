@@ -107,11 +107,24 @@
                     <h2>Projects</h2>
                     <p class="count">press / to filter</p>
                 </div>
+                <p class="scope reveal">desktop and embedded work - the Android side lives on <a href="/android.html">Android work</a> (<span data-count="shark8-,android-">&#8230;</span> repositories)</p>
                 <div class="toolbar reveal">
                     <input class="search" type="search" placeholder="filter projects... ( / )" aria-label="Filter projects">
                     <div class="chips" role="group" aria-label="Filter by language"></div>
                 </div>
-                <div class="grid">
+                <div class="grid" data-fill="*,-shark8-,-android-">
+                    <template>
+                        <a class="tile" target="_blank" rel="noopener">
+                            <span class="arrow" aria-hidden="true">&#8599;</span>
+                            <div class="tile-top">
+                                <span class="tile-name"></span>
+                                <span class="tile-lang"></span>
+                            </div>
+                            <p class="tile-desc"></p>
+                            <div class="tile-meta"><span class="stars" hidden>&#9733; <b>0</b></span><span class="push" hidden></span></div>
+                        </a>
+                    </template>
+
                     <a class="tile" data-repo="DisableMenuAcceleration" data-lang="C++" href="https://github.com/nalbe/DisableMenuAcceleration" target="_blank" rel="noopener">
                         <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">

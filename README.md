@@ -26,8 +26,16 @@ Hosted for free on GitHub Pages.
   gravitational assists from a moving pointer have heated past
   `recycleSpeed`; fixed 1/120 s sub-steps keep the trajectory accurate and
   frame-rate independent), `hero.js`
-  (title scramble + tagline typewriter), `tiles.js` (card tilt + reveal
-  + live metadata), `filter.js` (search box + language chips),
+(title scramble + tagline typewriter), `tiles.js` (card tilt + reveal
++ live metadata, plus `fillGrid`: a repository that has no hand-written
+tile gets one cloned from the `<template>` inside the grid, and each grid
+decides which repositories it adopts through its `data-fill` list of name
+prefixes, where `-` rejects a prefix - `*,-shark8-,-android-` on the
+index, `shark8-,android-` on the Android page. Those two lists partition
+the account, so every repository shows up on exactly one page and the
+`.scope` line under each section heading states, through `data-count`,
+how many repositories the other page carries), `filter.js` (search box +
+language chips),
   `github.js` (one `users/nalbe/repos` call, cached 10 min),
   `stats.js` (hero counters), `theme.js`, `pointer.js`,
   `led-mode.js` (type `led` for the RGB chase), `prefs.js`, `toast.js`,
