@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="arc">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>nalbe - C++ / Embedded Developer</title>
     <meta name="description" content="C++ and embedded systems developer. Arduino libraries, Windows tray utilities, and Android GSI patches with Magisk/KernelSU modules for the Blackview Shark 8.">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#07090f">
     <link rel="canonical" href="https://nalbe.github.io/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/effects.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script>document.documentElement.classList.add('js');</script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="nalbe">
     <meta property="og:title" content="nalbe - C++ / Embedded Developer">
@@ -35,73 +38,142 @@
     </script>
 </head>
 <body>
+    <canvas class="fx-bg" aria-hidden="true"></canvas>
+    <div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+    <div class="fx-spot" aria-hidden="true"></div>
+
     <div class="page">
+        <nav class="topbar">
+            <a class="brand" href="/">nal<span>be</span></a>
+            <div class="topbar-right">
+                <a href="#work">Projects</a>
+                <a href="/android.html">Android / GSI</a>
+                <a href="https://github.com/nalbe" target="_blank" rel="noopener">GitHub</a>
+                <div class="themes" role="group" aria-label="Color theme">
+                    <button class="theme-btn" type="button" data-theme-name="arc" style="--sw:#46e0ff"><i></i>arc</button>
+                    <button class="theme-btn" type="button" data-theme-name="mono" style="--sw:#61b3ff"><i></i>mono</button>
+                    <button class="theme-btn" type="button" data-theme-name="paper" style="--sw:#e9edf5"><i></i>paper</button>
+                </div>
+            </div>
+        </nav>
+
         <header class="hero">
             <div class="hero-inner">
-                <h1 class="hero-title">nalbe</h1>
-                <p class="hero-tagline">C++ · embedded · systems utilities</p>
-                <p class="hero-sub">I build small, sharp tools and firmware libraries. From Arduino input handling to Windows tray utilities.</p>
+                <svg class="hero-chip" viewBox="0 0 340 120" role="img" aria-label="Stylized microcontroller chip">
+                    <g class="trace">
+                        <path d="M4 22 H60 L74 36 H96"/>
+                        <path d="M4 60 H88"/>
+                        <path d="M4 98 H60 L74 84 H96"/>
+                        <path d="M336 22 H280 L266 36 H244"/>
+                        <path d="M336 60 H252"/>
+                        <path d="M336 98 H280 L266 84 H244"/>
+                    </g>
+                    <g class="pin">
+                        <path d="M96 30 H110 M96 46 H110 M96 62 H110 M96 78 H110"/>
+                        <path d="M230 30 H244 M230 46 H244 M230 62 H244 M230 78 H244"/>
+                    </g>
+                    <rect class="body" x="110" y="16" width="120" height="88" rx="9"/>
+                    <circle class="led" cx="206" cy="30" r="4.4"/>
+                    <text class="silkscreen" x="124" y="52">nalbe</text>
+                    <text class="silkscreen" x="124" y="68" textLength="92" lengthAdjust="spacingAndGlyphs">c++ / embedded</text>
+                    <text class="silkscreen" x="124" y="84" textLength="92" lengthAdjust="spacingAndGlyphs">no alloc · no poll</text>
+                </svg>
+                <h1 class="hero-title" data-scramble="nalbe">nalbe</h1>
+                <p class="hero-tagline"><b>C++</b> · embedded · <span class="rotator" data-words="systems utilities|Arduino input libraries|Windows tray tools|GSI &amp; root patches|LED driver code">systems utilities</span></p>
+                <p class="hero-sub">I build small, sharp tools and firmware libraries. Zero-allocation C++ that stays out of your way, from Arduino input handling to MediaTek GSI patches.</p>
                 <div class="hero-links">
                     <a class="pill" href="https://github.com/nalbe" target="_blank" rel="noopener">GitHub</a>
-                    <a class="pill pill--ghost" href="android.html">Android work</a>
+                    <a class="pill pill--ghost" href="/android.html">Android work</a>
                 </div>
+                <ul class="stat-strip" data-off="1">
+                    <li><span class="stat-num" data-stat="repos">-</span><span class="stat-label">public repos</span></li>
+                    <li><span class="stat-num" data-stat="languages">-</span><span class="stat-label">languages</span></li>
+                    <li><span class="stat-num" data-stat="topics">-</span><span class="stat-label">topics tagged</span></li>
+                    <li><span class="stat-num stat-num--soft" data-stat="active">-</span><span class="stat-label">last push</span></li>
+                </ul>
             </div>
         </header>
 
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span style="--tc:#46e0ff">c++17</span><span style="--tc:#b6ff5c">embedded</span><span style="--tc:#ff5c8a">arduino</span><span style="--tc:#ffc857">win32</span><span style="--tc:#a78bfa">gsi</span><span style="--tc:#4fe3c1">magisk</span><span style="--tc:#46e0ff">kernelsu</span><span style="--tc:#b6ff5c">smali</span><span style="--tc:#ff5c8a">mt6789</span><span style="--tc:#ffc857">kotlin</span><span style="--tc:#a78bfa">vulkan</span><span style="--tc:#4fe3c1">led drivers</span><span style="--tc:#46e0ff">zero allocation</span><span style="--tc:#b6ff5c">no polling</span>
+                <span style="--tc:#46e0ff">c++17</span><span style="--tc:#b6ff5c">embedded</span><span style="--tc:#ff5c8a">arduino</span><span style="--tc:#ffc857">win32</span><span style="--tc:#a78bfa">gsi</span><span style="--tc:#4fe3c1">magisk</span><span style="--tc:#46e0ff">kernelsu</span><span style="--tc:#b6ff5c">smali</span><span style="--tc:#ff5c8a">mt6789</span><span style="--tc:#ffc857">kotlin</span><span style="--tc:#a78bfa">vulkan</span><span style="--tc:#4fe3c1">led drivers</span><span style="--tc:#46e0ff">zero allocation</span><span style="--tc:#b6ff5c">no polling</span>
+            </div>
+        </div>
+
         <main class="container">
-            <section class="projects">
+            <section class="work" id="work">
+                <div class="section-head reveal">
+                    <h2>Projects</h2>
+                    <p class="count">press / to filter</p>
+                </div>
+                <div class="toolbar reveal">
+                    <input class="search" type="search" placeholder="filter projects... ( / )" aria-label="Filter projects">
+                    <div class="chips" role="group" aria-label="Filter by language"></div>
+                </div>
                 <div class="grid">
-                    <a class="tile" href="https://github.com/nalbe/DisableMenuAcceleration" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="DisableMenuAcceleration" data-lang="C++" href="https://github.com/nalbe/DisableMenuAcceleration" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">DisableMenuAcceleration</span>
                             <span class="tile-lang">C++</span>
                         </div>
                         <p class="tile-desc">Windows tray tool that stops Alt from grabbing focus into the window menu, so input-language hotkeys (Alt/Shift/Ctrl) always work.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/Forest" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="Forest" data-lang="C++" href="https://github.com/nalbe/Forest" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">Forest</span>
                             <span class="tile-lang">C++</span>
                         </div>
                         <p class="tile-desc">Modern C++17 header-only intrusive forest container with traversal policies and an STL-like interface.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/IPushButton" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="IPushButton" data-lang="C++" href="https://github.com/nalbe/IPushButton" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">IPushButton</span>
                             <span class="tile-lang">C++</span>
                         </div>
                         <p class="tile-desc">Zero-allocation Arduino library for robust button handling: debouncing, push, hold, release and rich event detection.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/IKeybind" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="IKeybind" data-lang="C++" href="https://github.com/nalbe/IKeybind" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">IKeybind</span>
                             <span class="tile-lang">C++</span>
                         </div>
                         <p class="tile-desc">Templated Arduino keybind manager built on IPushButton. Multi-key combinations and event-driven input patterns.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/TranslitSelection" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="TranslitSelection" data-lang="C++" href="https://github.com/nalbe/TranslitSelection" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">TranslitSelection</span>
                             <span class="tile-lang">C++</span>
                         </div>
                         <p class="tile-desc">Multi-language tray utility that fixes selected text typed in the wrong keyboard layout via a global hotkey.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
                 </div>
+                <p class="empty" hidden>no project matches that filter</p>
             </section>
 
-            <section class="teaser">
+            <section class="teaser reveal">
                 <div>
                     <h2>Android / GSI</h2>
                     <p>Magisk modules and patches for running GSI ROMs on the Blackview Shark 8 (MediaTek MT6789): IMS / VoLTE, camera, LED daemon and more.</p>
                 </div>
-                <a class="pill pill--alt" href="android.html">See the projects</a>
+                <a class="pill" href="/android.html">See the projects</a>
             </section>
 
-            <section class="about">
+            <section class="about reveal">
                 <h2>About</h2>
                 <p>Embedded systems developer focused on Arduino and resource-constrained environments, with a soft spot for small, well-made PC utilities. I write lightweight C++ that stays out of your way.</p>
             </section>
@@ -111,8 +183,11 @@
             <div class="container">
                 <p>© 2026 nalbe.</p>
                 <p>Arduino is a registered trademark of Arduino LLC.</p>
+                <p class="kbd-hint">type <kbd>led</kbd> anywhere - the LED chip wakes up</p>
             </div>
         </footer>
     </div>
+
+    <script type="module" src="/assets/js/main.js"></script>
 </body>
 </html>

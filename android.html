@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="arc">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>nalbe - Android / GSI projects</title>
     <meta name="description" content="Magisk and KernelSU modules for the Blackview Shark 8: VoLTE/VoWiFi (IMS) patch, LED daemon, camera patch, Vulkan HWUI rendering and logspam cosmetics.">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#07090f">
     <link rel="canonical" href="https://nalbe.github.io/android.html">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/effects.css">
+    <script>document.documentElement.classList.add('js');</script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="nalbe">
     <meta property="og:title" content="nalbe - Android / GSI projects">
@@ -34,126 +37,205 @@
     </script>
 </head>
 <body>
+    <canvas class="fx-bg" aria-hidden="true"></canvas>
+    <div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+    <div class="fx-spot" aria-hidden="true"></div>
+
     <div class="page">
+        <nav class="topbar">
+            <a class="brand" href="/">nal<span>be</span></a>
+            <div class="topbar-right">
+                <a href="/#work">Projects</a>
+                <a href="/android.html">Android / GSI</a>
+                <a href="https://github.com/nalbe" target="_blank" rel="noopener">GitHub</a>
+                <div class="themes" role="group" aria-label="Color theme">
+                    <button class="theme-btn" type="button" data-theme-name="arc" style="--sw:#46e0ff"><i></i>arc</button>
+                    <button class="theme-btn" type="button" data-theme-name="mono" style="--sw:#61b3ff"><i></i>mono</button>
+                    <button class="theme-btn" type="button" data-theme-name="paper" style="--sw:#e9edf5"><i></i>paper</button>
+                </div>
+            </div>
+        </nav>
+
         <header class="hero hero--sub">
             <div class="hero-inner">
-                <h1 class="hero-title">Android work</h1>
-                <p class="hero-tagline hero-tagline--alt">GSI · Magisk · KernelSU</p>
+                <svg class="hero-chip" viewBox="0 0 340 120" role="img" aria-label="Stylized LED driver chip">
+                    <g class="trace">
+                        <path d="M4 22 H60 L74 36 H96"/>
+                        <path d="M4 60 H88"/>
+                        <path d="M4 98 H60 L74 84 H96"/>
+                        <path d="M336 22 H280 L266 36 H244"/>
+                        <path d="M336 60 H252"/>
+                        <path d="M336 98 H280 L266 84 H244"/>
+                    </g>
+                    <g class="pin">
+                        <path d="M96 30 H110 M96 46 H110 M96 62 H110 M96 78 H110"/>
+                        <path d="M230 30 H244 M230 46 H244 M230 62 H244 M230 78 H244"/>
+                    </g>
+                    <rect class="body" x="110" y="16" width="120" height="88" rx="9"/>
+                    <circle class="led" cx="206" cy="30" r="4.4"/>
+                    <text class="silkscreen" x="124" y="52">aw2033</text>
+                    <text class="silkscreen" x="124" y="68" textLength="92" lengthAdjust="spacingAndGlyphs">rgb led · patterns</text>
+                    <text class="silkscreen" x="124" y="84" textLength="92" lengthAdjust="spacingAndGlyphs">chgd · noty bridge</text>
+                </svg>
+                <h1 class="hero-title" data-scramble="Android work">Android work</h1>
+                <p class="hero-tagline"><b>GSI</b> · Magisk · KernelSU · <span class="rotator" data-words="VoLTE + VoWiFi|120 Hz without tearing|RGB LED daemon|stock camera on GSI|game mode restored">VoLTE + VoWiFi</span></p>
                 <p class="hero-sub">Modules and patches that make GSI ROMs behave on the Blackview Shark 8 (MediaTek MT6789, stock vendor). All Magisk / KernelSU based, tested on Android 13-14 builds.</p>
                 <div class="hero-links">
-                    <a class="pill pill--ghost" href="index.html">&#8592; Back to main page</a>
+                    <a class="pill pill--ghost" href="/">&#8592; Back to main page</a>
                 </div>
             </div>
         </header>
 
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span style="--tc:#a78bfa">smali</span><span style="--tc:#b6ff5c">ims / volte</span><span style="--tc:#4fe3c1">vowifi</span><span style="--tc:#ff5c8a">aw2033 rgb led</span><span style="--tc:#ffc857">kernelsu</span><span style="--tc:#46e0ff">magisk</span><span style="--tc:#a78bfa">vulkan hwui</span><span style="--tc:#b6ff5c">arcsoft camera</span><span style="--tc:#ff5c8a">helio g99</span><span style="--tc:#ffc857">120 hz governor</span><span style="--tc:#4fe3c1">adb over lan</span><span style="--tc:#46e0ff">mtk bootlogo</span>
+                <span style="--tc:#a78bfa">smali</span><span style="--tc:#b6ff5c">ims / volte</span><span style="--tc:#4fe3c1">vowifi</span><span style="--tc:#ff5c8a">aw2033 rgb led</span><span style="--tc:#ffc857">kernelsu</span><span style="--tc:#46e0ff">magisk</span><span style="--tc:#a78bfa">vulkan hwui</span><span style="--tc:#b6ff5c">arcsoft camera</span><span style="--tc:#ff5c8a">helio g99</span><span style="--tc:#ffc857">120 hz governor</span><span style="--tc:#4fe3c1">adb over lan</span><span style="--tc:#46e0ff">mtk bootlogo</span>
+            </div>
+        </div>
+
         <main class="container">
-            <section class="projects">
+            <section class="work" id="work">
+                <div class="section-head reveal">
+                    <h2>GSI modules &amp; patches</h2>
+                    <p class="count">press / to filter</p>
+                </div>
+                <div class="toolbar reveal">
+                    <input class="search" type="search" placeholder="filter modules... ( / )" aria-label="Filter modules">
+                    <div class="chips" role="group" aria-label="Filter by language"></div>
+                </div>
                 <div class="grid">
-                    <a class="tile" href="https://github.com/nalbe/shark8-volte-vowifi-gsi-patch" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-volte-vowifi-gsi-patch" data-lang="Smali" href="https://github.com/nalbe/shark8-volte-vowifi-gsi-patch" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-volte-vowifi-gsi-patch</span>
-                            <span class="tile-lang tile-lang--alt">Smali</span>
+                            <span class="tile-lang">Smali</span>
                         </div>
                         <p class="tile-desc">Framework smali patch that brings VoLTE + VoWiFi (IMS) back on the Shark 8 (MTK MT6789, phh GSI Android 14, MegaFon).</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-led-daemon" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-led-daemon" data-lang="C" href="https://github.com/nalbe/shark8-led-daemon" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-led-daemon</span>
-                            <span class="tile-lang tile-lang--alt">C</span>
+                            <span class="tile-lang">C</span>
                         </div>
                         <p class="tile-desc">Native root daemon (chgd) + optional LED GUI driving the notification / charge LED on the Shark 8 GSI - notifications arrive over the standalone noty-bridge app, no polling loops.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/android-aw2033-driver" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="android-aw2033-driver" data-lang="C" href="https://github.com/nalbe/android-aw2033-driver" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">android-aw2033-driver</span>
-                            <span class="tile-lang tile-lang--alt">C</span>
+                            <span class="tile-lang">C</span>
                         </div>
                         <p class="tile-desc">Standalone AW2033 RGB LED chip controller: register map + on-chip pattern engine, and the awctl CLI for hand-tuning the LED on-device. The LED daemon links it as a static library.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/android-notify-bridge" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="android-notify-bridge" data-lang="Kotlin" href="https://github.com/nalbe/android-notify-bridge" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">android-notify-bridge</span>
-                            <span class="tile-lang tile-lang--alt">Kotlin</span>
+                            <span class="tile-lang">Kotlin</span>
                         </div>
                         <p class="tile-desc">Headless NotificationListenerService that routes Android notification events (posts, calls, VoIP, screen, light toggle) to any consumer over abstract Unix sockets - config-driven rules and sinks, decoupled from the LED daemon.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-stock-camera-gsi-port" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-stock-camera-gsi-port" data-lang="Java" href="https://github.com/nalbe/shark8-stock-camera-gsi-port" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-stock-camera-gsi-port</span>
-                            <span class="tile-lang tile-lang--alt">Java</span>
+                            <span class="tile-lang">Java</span>
                         </div>
                         <p class="tile-desc">Patched stock camera APK for the Shark 8 GSI - restores HDR, Night and Panorama by bundling the original ArcSoft native libs.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-vulkan-gsi-patch" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-vulkan-gsi-patch" data-lang="Shell" href="https://github.com/nalbe/shark8-vulkan-gsi-patch" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-vulkan-gsi-patch</span>
-                            <span class="tile-lang tile-lang--alt">Shell</span>
+                            <span class="tile-lang">Shell</span>
                         </div>
                         <p class="tile-desc">Magisk module forcing Android HWUI rendering onto the Vulkan backend (ro.hwui.use_vulkan=true) for the Shark 8 GSI.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-gsi-logspam-cosmetics" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-gsi-logspam-cosmetics" data-lang="Shell" href="https://github.com/nalbe/shark8-gsi-logspam-cosmetics" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-gsi-logspam-cosmetics</span>
-                            <span class="tile-lang tile-lang--alt">Shell</span>
+                            <span class="tile-lang">Shell</span>
                         </div>
                         <p class="tile-desc">KernelSU module silencing SELinux avc find/getattr logspam and ImsProvisioningController noise from GSI/vendor mixing.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-adb-wifi-lan-persistent" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-adb-wifi-lan-persistent" data-lang="Shell" href="https://github.com/nalbe/shark8-adb-wifi-lan-persistent" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-adb-wifi-lan-persistent</span>
-                            <span class="tile-lang tile-lang--alt">Shell</span>
+                            <span class="tile-lang">Shell</span>
                         </div>
                         <p class="tile-desc">KernelSU module keeping ADB alive over Wi-Fi on port 5555, firewalled (iptables) to your LAN subnet only.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-custom-bootlogo" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-custom-bootlogo" data-lang="PowerShell" href="https://github.com/nalbe/shark8-custom-bootlogo" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-custom-bootlogo</span>
-                            <span class="tile-lang tile-lang--alt">PowerShell</span>
+                            <span class="tile-lang">PowerShell</span>
                         </div>
                         <p class="tile-desc">Custom boot logo (splash) for the Shark 8 - MTK lk logo partition image builder and flasher, flashable zip included.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-audiovol-earpiece-fix" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-audiovol-earpiece-fix" data-lang="XML" href="https://github.com/nalbe/shark8-audiovol-earpiece-fix" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-audiovol-earpiece-fix</span>
-                            <span class="tile-lang tile-lang--alt">XML</span>
+                            <span class="tile-lang">XML</span>
                         </div>
                         <p class="tile-desc">Fixes the weak call earpiece on the Shark 8: repairs a broken factory dl_gain curve in SpeechVol_AudioParam.xml (WB/RCV/GSM, param_id 11) and shows how to apply it on KernelSU.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-gamemode-gsi" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-gamemode-gsi" data-lang="Shell" href="https://github.com/nalbe/shark8-gamemode-gsi" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-gamemode-gsi</span>
-                            <span class="tile-lang tile-lang--alt">Shell</span>
+                            <span class="tile-lang">Shell</span>
                         </div>
                         <p class="tile-desc">KernelSU module + diagnostic kit that brings the stock MTK game mode back on the Shark 8 (Helio G99) AOSP/PHH GSI - re-supplies the framework trigger (IMtkPower::notifyAppState) so the vendor power engine applies its stock per-app profiles again. Pure trigger, no binary patches.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
 
-                    <a class="tile" href="https://github.com/nalbe/shark8-smartrefresh-gsi" target="_blank" rel="noopener">
+                    <a class="tile" data-repo="shark8-smartrefresh-gsi" data-lang="Shell" href="https://github.com/nalbe/shark8-smartrefresh-gsi" target="_blank" rel="noopener">
+                        <span class="arrow" aria-hidden="true">↗</span>
                         <div class="tile-top">
                             <span class="tile-name">shark8-smartrefresh-gsi</span>
-                            <span class="tile-lang tile-lang--alt">Shell</span>
+                            <span class="tile-lang">Shell</span>
                         </div>
                         <p class="tile-desc">KernelSU module + diagnostic kit that fixes visible screen tearing at 120Hz on the Shark 8 GSI - kills the SF content-detection churn that re-applies the display mode every ~200-400ms and replaces the broken MTK dynamic-FPS with a clean touch-driven 60/120 Hz governor.</p>
+                        <div class="tile-meta"><span class="stars" hidden>★ <b>0</b></span><span class="push" hidden></span></div>
                     </a>
                 </div>
+                <p class="empty" hidden>no module matches that filter</p>
             </section>
         </main>
 
         <footer>
             <div class="container">
                 <p>© 2026 nalbe.</p>
-                <p>Arduino is a registered trademark of Arduino LLC.</p>
+                <p class="kbd-hint">type <kbd>led</kbd> anywhere - the LED chip wakes up</p>
             </div>
         </footer>
     </div>
+
+    <script type="module" src="/assets/js/main.js"></script>
 </body>
 </html>
